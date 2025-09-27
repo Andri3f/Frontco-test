@@ -1,0 +1,32 @@
+$color-bg: #0e0f13;
+$color-surface: rgba(255, 255, 255, 0.06);
+$color-text: #e9ecf1;
+$container-max: 1200px;
+
+body {
+	font-family: Arial, Helvetica, sans-serif;
+	background: radial-gradient(1200px 800px at 10% 10%, rgba(66, 184, 131, 0.18), rgba(66, 184, 131, 0) 50%),
+		radial-gradient(1200px 800px at 90% 20%, rgba(47, 125, 244, 0.16), rgba(47, 125, 244, 0) 50%), linear-gradient(115deg, #111217, #0c0d11 45%, #0a0b0f);
+	color: $color-text;
+}
+.wrapper {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	> main {
+		flex: 1 1 auto;
+	}
+}
+[class*="__container"] {
+	max-width: $container-max;
+	margin: 0 auto;
+	padding: 0 16px;
+}
+@mixin hover {
+	@media (any-hover: hover) and (any-pointer: fine) {
+		&:hover {
+			@content;
+		}
+	}
+}
